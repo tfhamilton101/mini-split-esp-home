@@ -1,6 +1,9 @@
 esphome:
   name: living-room-ac
   friendly_name: Living Room AC
+  on_boot:
+    then:
+      - light.turn_on: led
 
 esp8266:
   board: esp_wroom_02
@@ -74,6 +77,6 @@ output:
 
 light:
   - platform: binary
-    name: "Sensibo LED"
+    name: "Status LED"
     id: led
     output: light_output
